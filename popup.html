@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVG Book Page Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-row">
+        <span class="logo-dot"></span>
+        <h1>SVG Page Downloader</h1>
+      </div>
+      <div id="originBadge" class="origin-badge">接続先を確認中...</div>
+    </header>
+
+    <main class="form">
+      <div class="field">
+        <div class="label-row">
+          <label for="saveName">保存名（ZIP / フォルダ名）</label>
+          <span id="titleBadge" class="detect-badge"></span>
+        </div>
+        <input type="text" id="saveName" placeholder="ページタイトル" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="contentId">Content ID</label>
+          <span id="detectBadge" class="detect-badge"></span>
+        </div>
+        <input type="text" id="contentId" placeholder="例: 115230" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label>取得範囲</label>
+        <div class="radio-group">
+          <label class="radio-card">
+            <input type="radio" name="mode" value="all" checked>
+            <span>全ページ（1から404になるまで）</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="mode" value="range">
+            <span>ページ範囲を指定</span>
+          </label>
+        </div>
+        <div id="rangeInputs" class="range-inputs hidden">
+          <input type="number" id="startPage" min="1" value="1" aria-label="開始ページ">
+          <span class="range-sep">〜</span>
+          <input type="number" id="endPage" min="1" value="10" aria-label="終了ページ">
+          <span class="range-unit">ページ</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>画像形式</label>
+        <div class="radio-group horizontal">
+          <label class="radio-card">
+            <input type="radio" name="imageFormat" value="png" checked>
+            <span>PNG</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="imageFormat" value="jpeg">
+            <span>JPEG</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="imageFormat" value="svg">
+            <span>SVG</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="scaleField" class="field">
+        <label>変換解像度（倍率）</label>
+        <div class="radio-group horizontal">
+          <label class="radio-card">
+            <input type="radio" name="scale" value="1">
+            <span>1x (標準)</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="scale" value="2" checked>
+            <span>2x (高画質)</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="scale" value="3">
+            <span>3x (超高画質)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>保存方法</label>
+        <div class="radio-group horizontal">
+          <label class="radio-card">
+            <input type="radio" name="format" value="zip" checked>
+            <span>ZIP一括</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="format" value="individual">
+            <span>個別ファイル</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-label">取得URLプレビュー (1ページ目)</div>
+        <div id="urlPreview" class="preview-url">-</div>
+      </div>
+
+      <details class="advanced">
+        <summary>詳細設定（URLテンプレート・間隔）</summary>
+        <div class="advanced-body">
+          <div class="field">
+            <label for="urlTemplate">URLテンプレート</label>
+            <input type="text" id="urlTemplate" spellcheck="false">
+            <p class="hint">変数: <code>{origin}</code>, <code>{id}</code>, <code>{page}</code></p>
+          </div>
+          <div class="field">
+            <label for="delayMs">リクエスト間隔 (ms)</label>
+            <input type="number" id="delayMs" min="0" max="5000" step="50" value="100">
+          </div>
+          <button type="button" id="resetTemplateBtn" class="link-btn">デフォルトに戻す</button>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button type="button" id="startBtn" class="btn primary">ダウンロード開始</button>
+        <button type="button" id="cancelBtn" class="btn danger hidden">中止</button>
+      </div>
+
+      <div id="statusBox" class="status-box hidden">
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div id="statusText" class="status-text"></div>
+      </div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
